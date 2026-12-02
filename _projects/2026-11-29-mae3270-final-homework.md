@@ -3,7 +3,7 @@ layout: project
 title: MAE 3270 Final Homework
 description: Coming soon.
 technologies: []
-image: /assets/images/bloom.svg
-imagealt: Illustrated flowers on a starry night sky
+image: /assets/images/placeholder.svg
+imagealt: Coming soon placeholder
 ---
 This project is in progress. Details, photos and results are coming soon.
