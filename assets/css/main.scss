@@ -3,6 +3,7 @@
 ---
 
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Roboto:wght@300;400;500");
+$color_scheme: '{{ site.color_scheme }}';
 @import "custom";
 
 body { background-color: #faf8f3 !important; background-image: linear-gradient(#e4d8c8 1px, transparent 1px), linear-gradient(90deg, #e4d8c8 1px, transparent 1px) !important; background-size: 80px 80px !important; color: #3d352e !important; font-family: Roboto, sans-serif !important; font-weight: 300; line-height: 1.7; }
