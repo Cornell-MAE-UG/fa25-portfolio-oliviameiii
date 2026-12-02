@@ -5,7 +5,7 @@ title: Olivia Mei
 
 ## About Me
 
-![Portrait of Olivia Mei]({{ "assets/images/1796228734843_image.png" | relative_url }}){: class="profile-image"}
+<img class="profile-image" alt="Portrait of Olivia Mei" src="{{ 'assets/images/headshot.png' | relative_url }}" onerror="this.onerror=null;this.src='{{ 'assets/images/placeholder.svg' | relative_url }}'">
 
 I'm Olivia Mei, a Mechanical Engineering student (Electrical Engineering minor) at Cornell University, expected to graduate in May 2028.
 
