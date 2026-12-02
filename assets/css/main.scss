@@ -20,3 +20,5 @@ img, .card, .btn, textarea, input, pre, table { border-radius: 8px !important; }
 .project-gallery .gallery-item a, .project-gallery .gallery-item p { color: #3d352e !important; }
 .project-gallery .gallery-item p { font-family: "Cormorant Garamond", serif !important; font-size: 1.25rem !important; }
 footer { background: transparent !important; color: #6f6154 !important; }
+html body nav, html body header, html body div:has(> nav), html body .bg-dark { background: #fffdf9 !important; border-color: #d9c9b4 !important; }
+html body footer, html body footer * { color: #6f6154 !important; background: transparent !important; }
