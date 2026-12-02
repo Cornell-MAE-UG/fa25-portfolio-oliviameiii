@@ -8,3 +8,14 @@ $color_scheme: '{{ site.color_scheme }}';
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Merriweather:wght@400;700&display=swap');
 @import "custom";
 
+body{background:#111a38 url("../images/night-garden.svg") center/cover fixed no-repeat !important;color:#ece8f6 !important;line-height:1.7}
+nav,.navbar{background:rgba(35,22,56,.9) !important;border-radius:0 0 38px 22px}
+footer{background:transparent !important;color:#cfc8e4 !important}
+main{background:rgba(20,24,52,.84);border:1px solid rgba(196,176,220,.3);border-radius:48px 30px 54px 34px;padding:2.2rem !important;margin-top:2rem;margin-bottom:2rem}
+h1,h2,h3,h4,h5{color:#f1e9f7 !important}
+main a{color:#a9dcc4}
+main img{border-radius:42% 38% 44% 36%/36% 44% 38% 42%}
+.card{background:rgba(52,32,72,.92) !important;color:#ece8f6 !important;border:1px solid rgba(169,220,196,.35) !important;border-radius:36px 24px 40px 28px !important;overflow:hidden}
+.card img{border-radius:0}
+.card p,.text-muted{color:#d5cee8 !important}
+.btn{background:#3f6b5a !important;border:0 !important;color:#fff !important;border-radius:999px}
