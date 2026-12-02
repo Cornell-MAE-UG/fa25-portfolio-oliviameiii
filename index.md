@@ -5,7 +5,7 @@ title: Olivia Mei
 
 ## About Me
 
-![Night garden flowers]({{ "assets/images/bloom.svg" | relative_url }}){: class="profile-image"}
+![Portrait of Olivia Mei]({{ "assets/images/1796228734843_image.png" | relative_url }}){: class="profile-image"}
 
 I'm Olivia Mei, a Mechanical Engineering student (Electrical Engineering minor) at Cornell University, expected to graduate in May 2028.
 
