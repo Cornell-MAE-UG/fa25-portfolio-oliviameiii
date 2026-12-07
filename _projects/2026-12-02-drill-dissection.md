@@ -40,6 +40,14 @@ The simulation in the diagram below describes two cases. Released, coasting to n
 
 Now diving into the adjustable slip clutch. The yellow ring numbered up to 24 is an **adjustable slip clutch**. It is not a gear shift: the speed ratio never changes. In this design, turning the ring compresses a spring that holds balls or pins against notches on the gearbox ring gear. Past a set torque they ride over the notches and click.
 
+![Figure 2: removed gearbox, clutch ring and chuck]({{ "/assets/images/drill/gearbox-clutch-assembly.jpg" | relative_url }}){: style="max-width: 380px;"}
+
+*Figure 2. Gearbox, clutch ring and chuck removed from the drill. The ring shows setting 24 beside the drill-bit symbol for drill mode.*
+
+![Figure 3: open gearbox showing planetary gears]({{ "/assets/images/drill/planetary-gear-stage.jpg" | relative_url }}){: style="max-width: 380px;"}
+
+*Figure 3. Rear view of the opened gearbox: three planet gears meshing inside an internal ring gear, part of the planetary reduction.*
+
 $$T_{screw} = \min\,(T_{load},\; T_{set}), \qquad T_{set}\propto k_s\,x$$
 
 Here k<sub>s</sub> is the spring stiffness and x its compression. The ring changes only the ceiling on delivered torque, like a torque wrench that clicks. It's a saturation nonlinearity set mechanically as an input rather than an active feedback control loop. Thus, this system still fits within our open loop model.
@@ -48,17 +56,17 @@ The simulation assumes the limit rises linearly, about 0.25 N·m per number, whi
 
 The diagram below simulates seating a screw whose load torque climbs after the head touches. At settings 12 and 24 (about 3 and 6 N·m), torque levels off and the screw stops while the motor keeps spinning. In drill mode, torque passes 22 N·m by 3 s, enough in this model to slow the chuck below 200 rpm.
 
-![Figure 2: simulated torque and chuck speed at two clutch settings and drill mode]({{ "/assets/images/drill/matlab-clutch-screw.png" | relative_url }})
+![Figure 4: simulated torque and chuck speed at two clutch settings and drill mode]({{ "/assets/images/drill/matlab-clutch-screw.png" | relative_url }})
 
-*Figure 2. Seating a screw. Clutch calibration and load values are assumed. MATLAB simulation.*
+*Figure 4. Seating a screw. Clutch calibration and load values are assumed. MATLAB simulation.*
 
 ## Supporting Model
 
-![Figure 3: labeled teardown photo of the drill]({{ "/assets/images/drill/drill-teardown.png" | relative_url }})
+![Figure 5: labeled teardown photo of the drill]({{ "/assets/images/drill/drill-teardown.png" | relative_url }})
 
-*Figure 3. Teardown of the analyzed drill.*
+*Figure 5. Teardown of the analyzed drill.*
 
-The teardown (Figure 3) shows a commutator, brushes and a wound field, so this is a universal motor. Ratings of 120 V, 4.5 A and 1600 rpm from the [Ryobi D42 manual](https://archive.org/stream/manualzilla-id-7378194/7378194_djvu.txt) are used as stand-ins.
+The teardown (Figure 5) shows a commutator, brushes and a wound field, so this is a universal motor. Ratings of 120 V, 4.5 A and 1600 rpm from the [Ryobi D42 manual](https://archive.org/stream/manualzilla-id-7378194/7378194_djvu.txt) are used as stand-ins.
 
 The motor is modeled as a series-wound universal motor, the type identified in the teardown. One electrical and one mechanical energy store give a second-order system, referred to the chuck. The selector is σ = +1 (forward) or −1 (reverse).
 
@@ -85,7 +93,7 @@ $$G(s)=\frac{\Delta\Omega(s)}{\Delta U(s)}=\frac{4550}{s^{2}+534s+8980}$$
 
 ## Stability and Conclusion
 
-Both poles stay real and negative, so the linearized drill is stable and overdamped: speed changes without oscillating. The slow pole dominates, and it moves with load (Figure 4).
+Both poles stay real and negative, so the linearized drill is stable and overdamped: speed changes without oscillating. The slow pole dominates, and it moves with load (Figure 6).
 
 | Quantity | No load | Rated load |
 | --- | --- | --- |
@@ -95,9 +103,9 @@ Both poles stay real and negative, so the linearized drill is stable and overdam
 | Dominant time constant | 1.05 s | 0.057 s |
 | Steady speed drop per added N·m | about 590 rpm | about 33 rpm |
 
-![Figure 4: s-plane pole diagram, no load and rated load]({{ "/assets/images/drill/matlab-poles.png" | relative_url }})
+![Figure 6: s-plane pole diagram, no load and rated load]({{ "/assets/images/drill/matlab-poles.png" | relative_url }})
 
-*Figure 4. Poles in the s-plane (x), full view and zoom on the slow poles. All lie on the real axis in the left half-plane, so there is no oscillation and the system is stable. MATLAB plot.*
+*Figure 6. Poles in the s-plane (x), full view and zoom on the slow poles. All lie on the real axis in the left half-plane, so there is no oscillation and the system is stable. MATLAB plot.*
 
 The last row of the table is the small-signal disturbance gain, valid only near each operating point. It shows the open-loop weakness: near no load, a small torque disturbance changes speed greatly. A speed sensor and PI controller could remove that steady-state error, within the voltage limit of the supply.
 
