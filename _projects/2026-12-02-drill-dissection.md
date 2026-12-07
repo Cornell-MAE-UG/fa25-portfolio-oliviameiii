@@ -9,43 +9,6 @@ imagealt: Labeled teardown photo of the Ryobi corded drill
 
 *December 5, 2026 · MAE 3260 Final Group Project*
 
-## Introduction
-
-This analysis explains how a Ryobi corded 3/8 in. drill/driver reverses direction and how its 24-position clutch ring limits torque. The drill is open loop: the trigger and direction selector set the input, and nothing measures chuck speed or torque to correct it. A change in load changes the speed unless the user reacts.
-
-$$\text{trigger, selector}\;\rightarrow\;u(t)\;\rightarrow\;\text{motor + gears}\;\leftarrow\;T_L\;(\text{disturbance})\;\rightarrow\;\omega(t)\;(\text{output})$$
-
-The teardown (Figure 1) shows a commutator, brushes and a wound field, so this is a universal motor. It drives a cooling fan and an enclosed gear reduction. The unit was supplied as a D42, but the [D42 manual](https://archive.org/stream/manualzilla-id-7378194/7378194_djvu.txt) mentions no clutch, so the model number needs checking. Its ratings of 120 V, 4.5 A and 1600 rpm are used here as stand-ins.
-
-![Figure 1: labeled teardown photo of the drill]({{ "/assets/images/drill/drill-teardown.png" | relative_url }}){: style="max-width: 600px; width: 100%; display: block; margin: 0 auto;"}
-
-*Figure 1. Teardown of the analyzed drill.*
-
-## Methods
-
-The motor is modeled as a series-wound universal motor, the type identified in the teardown. One electrical and one mechanical energy store give a second-order system, referred to the chuck. The selector is σ = +1 (forward) or −1 (reverse).
-
-$$L\dot{i} = u - Ri - \sigma K i\,\omega \qquad\qquad J\dot{\omega} = \sigma K i^{2} - c\,\omega - T_L$$
-
-| Term | Physical element | Value used |
-| --- | --- | --- |
-| u | supply voltage, set by trigger | 120 V at full trigger (manual) |
-| R, L | winding resistance and inductance | 8 Ω, 0.05 H (estimated) |
-| σKiω | back emf: spinning motor opposes the supply | K = 0.430 N·m/A² (fit to 1600 rpm) |
-| σKi² | motor torque after gearing | 8.45 N·m net at 4.5 A (predicted) |
-| J | armature, gears and chuck inertia | 0.017 kg·m² (armature scaled from photo, about 35 mm and 0.3 kg; gear ratio 18 assumed) |
-| cω | friction and fan drag | c = 0.0058 N·m·s (from assumed 1.5 A no-load current) |
-
-Assumptions: AC is replaced by an equivalent DC voltage, the iron does not saturate, and the gear train is rigid. Results show trends, not measured performance. Photo scaling assumes a chuck sleeve about 38 mm across, and J varies with the square of the gear ratio. The model fails for ripple at line frequency, heating and gear backlash.
-
-The products iω and i² make the model nonlinear. Linearizing about an equilibrium (i₀, ω₀) with σ = +1 gives:
-
-$$\begin{bmatrix}\delta\dot{i}\\ \delta\dot{\omega}\end{bmatrix} = \begin{bmatrix}-\frac{R+K\omega_0}{L} & -\frac{K i_0}{L}\\ \frac{2K i_0}{J} & -\frac{c}{J}\end{bmatrix}\begin{bmatrix}\delta i\\ \delta\omega\end{bmatrix} + \begin{bmatrix}\frac{1}{L}\\ 0\end{bmatrix}\delta u + \begin{bmatrix}0\\ -\frac{1}{J}\end{bmatrix}\delta T_L$$
-
-At rated load the voltage-to-speed transfer function is
-
-$$G(s)=\frac{\Delta\Omega(s)}{\Delta U(s)}=\frac{4550}{s^{2}+534s+8980}$$
-
 ## Direction Change and Adjustable Slip Clutch Analysis
 
 Taking a look at some of the more confounding parts of the drill is the direction reverse aspect and the torque output limiter. After looking into the motor design of the drill, we have determined that it is a universal motor. Thus, we learned that swapping the supply polarity cannot reverse the rotation direction of a universal motor. Current flips in both the field and the armature, and torque depends on their product, i × i. This is also why it runs on AC. The selector above the trigger must instead swap the armature connections relative to the field, which changes σ.
