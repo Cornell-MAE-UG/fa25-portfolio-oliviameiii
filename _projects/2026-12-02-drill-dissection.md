@@ -2,7 +2,7 @@
 layout: project
 title: MAE 3230 FMD Fan Dissection
 description: Fluid mechanics analysis of a portable cross-flow tower fan, presented as a team video
-technologies: [Excel, Control Volume Analysis, Dimensional Analysis, Autodesk Fusion, Video Production]
+technologies: [Excel, Control Volume Analysis, Dimensional Analysis, Video Production]
 image: /assets/images/fan/fan-teardown-photos.jpg
 imagealt: Disassembled portable tower fan with labeled parts
 ---
