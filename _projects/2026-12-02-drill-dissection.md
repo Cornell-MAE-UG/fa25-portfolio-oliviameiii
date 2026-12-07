@@ -1,73 +1,60 @@
 ---
 layout: project
-title: MAE 3260 Drill Dissection (Final Group Project)
-description: Open-loop analysis of a Ryobi corded drill/driver
-technologies: [MATLAB, Linearization, State Space, Transfer Functions]
-image: /assets/images/drill/drill-teardown.png
-imagealt: Labeled teardown photo of the Ryobi corded drill
+title: MAE 3230 FMD Fan Dissection
+description: Fluid mechanics analysis of a portable cross-flow tower fan, presented as a team video
+technologies: [Excel, Control Volume Analysis, Dimensional Analysis, Autodesk Fusion, Video Production]
+image: /assets/images/fan/fan-teardown-photos.jpg
+imagealt: Disassembled portable tower fan with labeled parts
 ---
 
-*December 5, 2026 · MAE 3260 Final Group Project*
+<div style="position: relative; padding-bottom: 56.25%; height: 0; max-width: 800px; margin: 0 auto 1.5em;">
+<iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/FUiYrONr2lo?si=88FiFxRMWiF4ziXB" title="MAE 3230 fan dissection video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
 
-## Direction Change and Adjustable Slip Clutch Analysis
+## What I Did vs. My Teammates
 
-Taking a look at some of the more confounding parts of the drill is the direction reverse aspect and the torque output limiter. After looking into the motor design of the drill, we have determined that it is a universal motor. Thus, we learned that swapping the supply polarity cannot reverse the rotation direction of a universal motor. Current flips in both the field and the armature, and torque depends on their product, i × i. This is also why it runs on AC. The selector above the trigger must instead swap the armature connections relative to the field, which changes σ.
+This was a four-person team project. I did the calculations for the project and helped with the voice-over. I also helped dissect the fan, organize the parts, and take photos and videos. I helped determine which equations to use and formatted the calculations so they work as visuals within the video. I also created the graphs that analyze a range of fan speeds and show how speed affects calculated values such as Reynolds number, blade tip speed (U<sub>tip</sub>) and angular velocity. I built the graphs and the formulas for each calculated value in Excel.
 
-Think of rowing: flipping both the boat and the oar stroke leaves you moving the same way. Only flipping one of them reverses you.
+My teammates contributed as follows. Labhya helped me with the dissection, recorded voice-overs and worked on the CAD. Lisa worked on the script for the video, helped dissect the fan and helped present our findings. Josie did the beginning dissection, recorded and reviewed footage, and edited the video. Everyone took part in organizing meetings and coordinating the work.
 
-The simulation in the diagram below describes two cases. Released, coasting to near rest, then reversed, the drill mirrors its forward start with a peak of about 11 A. Flipped at full speed, back emf *adds* to the supply because R + σKω becomes negative. The electrical dynamics turn momentarily unstable and current spikes to about 85 A. This is why the selector should only be moved with the motor stopped.
+## About the Project
 
-![Figure 2: simulated chuck speed and current during reversal]({{ "/assets/images/drill/matlab-reversal.png" | relative_url }}){: style="max-width: 700px; width: 100%; display: block; margin: 0 auto;"}
+For MAE 3230 (Fluid Mechanics), our team dissected a portable tower fan (sold online as a portable air conditioner) to see how its cross-flow impeller and housing shape the direction, speed and performance of the airflow. The system is simple: a cross-flow impeller driven by a 12 V DC motor, an inlet through slots in the rear housing, and a louvered outlet grille. We documented the teardown with photos and video, modeled the parts in Autodesk Fusion from caliper measurements, and then analyzed the fan with a control volume model, a speed sweep and a power check.
 
-*Figure 2. Reversal near rest (solid) and at full speed (dashed). MATLAB simulation.*
+**Measured geometry.** The impeller is 44.5 mm in diameter and 226 mm long, with 24 forward-curved blades about 11 mm in chord, divided into six bays by support rings. Air enters through 60 slots in the rear housing, crosses the blade row inward, crosses it a second time, and leaves through the grille. The flow is nearly two-dimensional along the rotor, so flow rate scales with its length, which is why the rotor is long and slim.
 
-Now diving into the adjustable slip clutch. The yellow ring numbered up to 24 is an **adjustable slip clutch**. It is not a gear shift: the speed ratio never changes. In this design, turning the ring compresses a spring that holds balls or pins against notches on the gearbox ring gear. Past a set torque they ride over the notches and click. These internals sit inside the closed housing, so they are not visible in Figure 1.
+**Mass conservation.** We drew a control volume around the whole fan. The inlet is 22.5 in² gross with 14.2 in² open (63% open), and the outlet is 21.4 in². For steady, incompressible flow, mass in equals mass out:
 
-$$T_{screw} = \min\,(T_{load},\; T_{set}), \qquad T_{set}\propto k_s\,x$$
+$$A_{in}U_{in}=A_{out}U_{out}$$
 
-Here k<sub>s</sub> is the spring stiffness and x its compression. The ring changes only the ceiling on delivered torque, like a torque wrench that clicks. It's a saturation nonlinearity set mechanically as an input rather than an active feedback control loop. Thus, this system still fits within our open loop model.
+This gives an inlet-to-outlet speed ratio of about 0.66, so air accelerates through the restricted rear slots before slowing into a wider exit jet.
 
-The simulation assumes the limit rises linearly, about 0.25 N·m per number, which should be checked with a torque wrench. The symbol beyond 24 is taken as drill mode, which locks the clutch. The separate keyless chuck at the tip only grips the bit.
+**Speed sweep.** We could not measure the rotor speed, so we swept a hypothetical 0 to 2500 RPM. Angular velocity, blade tip speed and impeller Reynolds number all rise linearly with speed.
 
-The diagram below simulates seating a screw whose load torque climbs after the head touches. At settings 12 and 24 (about 3 and 6 N·m), torque levels off and the screw stops while the motor keeps spinning. In drill mode, torque passes 22 N·m by 3 s, enough in this model to slow the chuck below 200 rpm.
+| N (RPM) | ω (rad/s) | U<sub>tip</sub> (ft/s) | Re<sub>D</sub> |
+| --- | --- | --- | --- |
+| 500 | 52.4 | 3.82 | 3,450 |
+| 1000 | 104.7 | 7.64 | 6,900 |
+| 1500 | 157.1 | 11.45 | 10,351 |
+| 2000 | 209.4 | 15.27 | 13,801 |
+| 2500 | 261.8 | 19.09 | 17,251 |
 
-![Figure 3: simulated torque and chuck speed at two clutch settings and drill mode]({{ "/assets/images/drill/matlab-clutch-screw.png" | relative_url }}){: style="max-width: 700px; width: 100%; display: block; margin: 0 auto;"}
+**Power check.** At 12 V and 0.12 A the fan draws about 1.44 W. If all of that became kinetic energy of the exiting air, the exit speed could be at most about 18.3 ft/s, or about 163 CFM, a ceiling no real fan can reach. At a representative 1500 RPM, taking the exit speed as the blade tip speed, the useful pressure rise is only about 0.153 lbf/ft². Adding a minor loss of K = 2 across the grille raises the rotor pressure rise to about 0.459 lbf/ft², so about two-thirds of it is lost at the grille.
 
-*Figure 3. Seating a screw. Clutch calibration and load values are assumed. MATLAB simulation.*
+## Teardown Photos and Video
 
-## Connection to MAE 3260 and Conclusion
+![Disassembled tower fan with labeled parts: front housing and grille mounting frame, cross-flow impeller, rear housing and flow-guiding casing, air grille, motor, electronics and bagged screws]({{ "/assets/images/fan/fan-teardown-photos.jpg" | relative_url }}){: style="max-width: 700px; width: 100%; display: block; margin: 0 auto;"}
 
-Both poles stay real and negative, so the linearized drill is stable and overdamped: speed changes without oscillating. The slow pole dominates, and it moves with load (Figure 4).
+*Disassembled fan with each part labeled and its screws bagged.*
 
-| Quantity | No load | Rated load |
-| --- | --- | --- |
-| Poles (1/s) | −0.95, −1599 | −17.4, −516 |
-| Damping ratio ζ | 20.5 | 2.82 |
-| Natural frequency ωn (rad/s) | 39.0 | 94.8 |
-| Dominant time constant | 1.05 s | 0.057 s |
-| Steady speed drop per added N·m | about 590 rpm | about 33 rpm |
+<video controls preload="metadata" style="max-width: 700px; width: 100%; display: block; margin: 1em auto;">
+  <source src="{{ '/assets/videos/fan-teardown.mp4' | relative_url }}" type="video/mp4">
+  Your browser does not support embedded video.
+</video>
 
-![Figure 4: s-plane pole diagram, no load and rated load]({{ "/assets/images/drill/matlab-poles.png" | relative_url }}){: style="max-width: 600px; width: 100%; display: block; margin: 0 auto;"}
+*Teardown video of the portable tower fan.*
 
-*Figure 4. Poles in the s-plane (x), full view and zoom on the slow poles. All lie on the real axis in the left half-plane, so there is no oscillation and the system is stable. MATLAB plot.*
+## What I Learned
 
-The last row of the table is the small-signal disturbance gain, valid only near each operating point. It shows the open-loop weakness: near no load, a small torque disturbance changes speed greatly. A speed sensor and PI controller could remove that steady-state error, within the voltage limit of the supply.
-
-| Course skill | Where it appears |
-| --- | --- |
-| Modeling electromechanical systems | circuit loop and rotor torque balance |
-| Linearization about equilibrium | iω and i² terms |
-| State space and transfer functions | A matrix and G(s) |
-| Poles, ζ, ωn, dominant pole | Figure 4 and table above |
-| Step response and initial conditions | start-up, coast and reversal |
-| Disturbance, saturation, open vs. closed loop | load torque, clutch limit, no sensor |
-
-Reversal is a sign change in the motor equations, safe when the initial speed is near zero. Torque limiting is a mechanical saturation that protects the screw without measuring anything for the controller.
-
-## References
-
-- [Ryobi D42 operator's manual, archived text](https://archive.org/stream/manualzilla-id-7378194/7378194_djvu.txt)
-- [Ryobi D42 listing](https://www.ebay.com/itm/185133648546)
-- Course files: MAE3260_Lecture_3W(annotate).pdf (rotating and open-loop systems); MAE3260_Lecture_4M(annotate).pdf (transfer functions, poles, step response)
-- Teardown photo of the analyzed drill. Universal motor and clutch mechanics: general engineering knowledge, not from the course files
-- Figures: MATLAB simulation
+1. **Fan quantities scale predictably with speed, so a short sweep reveals a lot.** Angular velocity, tip speed and Reynolds number all scale with N, reaching a Reynolds number of about 17,300 at 2500 RPM, while every pressure term scales with N². Doubling the speed roughly quadruples the pressure the fan must supply, which is why a small, low-power fan stays at low pressure rises.
+2. **Bounding a design with limited data takes engineering judgment.** We never saw the fan run before taking it apart, and the online product listing had no specifications that helped, so characterizing it was difficult and much of the analysis had to be estimated. We could not measure rotor speed, torque or flow rate, so we used a control volume model and a power balance to set an upper limit and estimate losses instead. The result showed that the grille, which protects users from the blades, costs a large share of the available pressure, and that this fan suits quiet, close-range airflow rather than high-pressure ventilation.
