@@ -54,7 +54,20 @@ footer {
 }
 
 .container {
-  max-width: 600px;
+  max-width: 1100px;
+}
+
+main.container {
+  font-size: 1.1rem;
+
+  p, li, td, th {
+    font-weight: 400;
+  }
+
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 .project-item img {
@@ -199,5 +212,3 @@ footer {
   color: #3a3f58; 
   transform: translateX(-4px);
 }
-
-
